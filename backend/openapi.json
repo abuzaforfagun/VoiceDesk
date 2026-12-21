@@ -1,0 +1,378 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "VoiceDesk API",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "elevenSignature": {
+        "in": "header",
+        "type": "apiKey",
+        "name": "ElevenLabs-Signature"
+      },
+      "toolSecret": {
+        "in": "header",
+        "type": "apiKey",
+        "name": "X-Tool-Secret"
+      },
+      "bearer": {
+        "scheme": "bearer",
+        "type": "http",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "JWT token"
+          },
+          "409": {
+            "description": "Email taken"
+          }
+        },
+        "summary": "Register"
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "401": {
+            "description": "Bad credentials"
+          },
+          "200": {
+            "description": "JWT token"
+          }
+        },
+        "summary": "Login"
+      }
+    },
+    "/users/me": {
+      "patch": {
+        "tags": [
+          "users"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Update name, language, preferences",
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Current user",
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/voice/session": {
+      "post": {
+        "tags": [
+          "voice"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Create ElevenLabs signed session + conversation record",
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/conversations": {
+      "get": {
+        "tags": [
+          "conversations"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "List conversations (q, status, limit, offset)",
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/conversations/{id}": {
+      "get": {
+        "tags": [
+          "conversations"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Conversation detail with messages and tool executions",
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/conversations/{id}/end": {
+      "post": {
+        "tags": [
+          "conversations"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Mark conversation ended",
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/conversations/{id}/feedback": {
+      "post": {
+        "tags": [
+          "conversations"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Submit rating 1-5 and comment",
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/analytics/overview": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Analytics overview",
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/agent/tools/get-customer-profile": {
+      "post": {
+        "tags": [
+          "agent-tools"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Get customer profile",
+        "security": [
+          {
+            "toolSecret": []
+          }
+        ]
+      }
+    },
+    "/agent/tools/get-latest-order": {
+      "post": {
+        "tags": [
+          "agent-tools"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Get latest order",
+        "security": [
+          {
+            "toolSecret": []
+          }
+        ]
+      }
+    },
+    "/agent/tools/get-order-status": {
+      "post": {
+        "tags": [
+          "agent-tools"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Get order status by order_number",
+        "security": [
+          {
+            "toolSecret": []
+          }
+        ]
+      }
+    },
+    "/agent/tools/list-recent-orders": {
+      "post": {
+        "tags": [
+          "agent-tools"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "List recent orders (limit)",
+        "security": [
+          {
+            "toolSecret": []
+          }
+        ]
+      }
+    },
+    "/agent/tools/create-ticket": {
+      "post": {
+        "tags": [
+          "agent-tools"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Create support ticket (requires confirmed=true)",
+        "security": [
+          {
+            "toolSecret": []
+          }
+        ]
+      }
+    },
+    "/agent/tools/get-ticket": {
+      "post": {
+        "tags": [
+          "agent-tools"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Get ticket by ticket_number",
+        "security": [
+          {
+            "toolSecret": []
+          }
+        ]
+      }
+    },
+    "/webhooks/elevenlabs": {
+      "post": {
+        "tags": [
+          "webhooks"
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "ElevenLabs post-call webhook (HMAC verified, idempotent)",
+        "security": [
+          {
+            "elevenSignature": []
+          }
+        ]
+      }
+    }
+  }
+}
